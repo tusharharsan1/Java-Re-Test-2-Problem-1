@@ -1,32 +1,78 @@
 package com.library.model;
 
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.library.exception.InvalidOverdueDaysException;
 
+import java.util.Objects;
+
+@JsonTypeInfo(
+        use = JsonTypeInfo.Id.NAME,
+        include = JsonTypeInfo.As.PROPERTY,
+        property = "type")
+@JsonSubTypes({
+        @JsonSubTypes.Type(value = BookItem.class, name = "book"),
+        @JsonSubTypes.Type(value = MagazineItem.class, name = "magazine"),
+        @JsonSubTypes.Type(value = DvdItem.class, name = "dvd")
+})
 public abstract class LibraryItem implements Returnable {
 
-    // TODO 1: Static counter (shared by all items), starting at 0.
+    private static int counter = 0;
 
-    // TODO 2: Fields:
-    //         - itemId : String, permanent
-    //         - overdueDays : int
-    //         - returned : boolean (a new borrowed item starts NOT returned)
+    private final String itemId;
+    private int overdueDays;
+    private boolean returned;
 
-    // TODO 3: Constructor(overdueDays)
-    //         - If overdueDays < 0 -> throw InvalidOverdueDaysException.
-    //         - Increment counter, build itemId as "L-1", "L-2", ...
-    //         - Set overdueDays, mark as not returned.
+    public LibraryItem(int overdueDays) {
+        if (overdueDays < 0) {
+            throw new InvalidOverdueDaysException("Overdue days cannot be negative");
+        }
+        counter++;
+        this.itemId = "L-" + counter;
+        this.overdueDays = overdueDays;
+        this.returned = false;
+    }
 
-    // TODO 4: Abstract method: public abstract double getFinePerDay();
+    public abstract double getFinePerDay();
 
-    // TODO 5: public double calculateFine()
-    //         - Return overdueDays * getFinePerDay(). Use polymorphism.
+    public double calculateFine() {
+        return overdueDays * getFinePerDay();
+    }
 
-    // TODO 6: public void setOverdueDays(int overdueDays)
-    //         - If negative -> throw InvalidOverdueDaysException, else update.
+    public void setOverdueDays(int overdueDays) {
+        if (overdueDays < 0) {
+            throw new InvalidOverdueDaysException("Overdue days cannot be negative");
+        }
+        this.overdueDays = overdueDays;
+    }
 
-    // TODO 7: Implement markReturned() -> returned = true.
+    @Override
+    public void markReturned() {
+        this.returned = true;
+    }
 
-    // TODO 8: Getters for itemId, overdueDays, and isReturned().
+    public String getItemId() {
+        return itemId;
+    }
 
-    // TODO 9: Override equals() and hashCode() based ONLY on itemId.
+    public int getOverdueDays() {
+        return overdueDays;
+    }
+
+    public boolean isReturned() {
+        return returned;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        LibraryItem that = (LibraryItem) o;
+        return Objects.equals(itemId, that.itemId);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(itemId);
+    }
 }

@@ -7,26 +7,41 @@ import org.springframework.stereotype.Service;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 public class FineService {
 
     private final Map<String, LibraryItem> items = new HashMap<>();
 
-    // TODO 1: void addItem(LibraryItem item)
-    //         - Put the item in the map, keyed by its itemId.
+    public void addItem(LibraryItem item) {
+        items.put(item.getItemId(), item);
+    }
 
-    // TODO 2: List<LibraryItem> getBorrowedItems()
-    //         - Use Streams to return items that are NOT yet returned.
+    public List<LibraryItem> getBorrowedItems() {
+        return items.values().stream()
+                .filter(item -> !item.isReturned())
+                .collect(Collectors.toList());
+    }
 
-    // TODO 3: double getTotalOutstandingFine()
-    //         - Use Streams to sum calculateFine() over all NOT-returned items.
+    public double getTotalOutstandingFine() {
+        return items.values().stream()
+                .filter(item -> !item.isReturned())
+                .mapToDouble(LibraryItem::calculateFine)
+                .sum();
+    }
 
-    // TODO 4: void returnItem(String itemId)
-    //         - Look up by id. If not found -> throw ItemNotFoundException.
-    //         - Otherwise mark it returned.
+    public void returnItem(String itemId) {
+        LibraryItem item = items.get(itemId);
+        if (item == null) {
+            throw new ItemNotFoundException("Item with ID " + itemId + " not found.");
+        }
+        item.markReturned();
+    }
 
-    // TODO 5: long countBorrowedOfType(Class<? extends LibraryItem> type)
-    //         - Use Streams to count NOT-returned items of the given type.
-    //         (Hint: type.isInstance(item))
+    public long countBorrowedOfType(Class<? extends LibraryItem> type) {
+        return items.values().stream()
+                .filter(item -> !item.isReturned() && type.isInstance(item))
+                .count();
+    }
 }

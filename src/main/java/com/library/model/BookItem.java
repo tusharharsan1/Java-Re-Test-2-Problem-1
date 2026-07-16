@@ -1,6 +1,17 @@
 package com.library.model;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class BookItem extends LibraryItem {
-    // TODO 1: Constructor(overdueDays) -> call super(...).
-    // TODO 2: Override getFinePerDay() to return 2.0
+
+    @JsonCreator
+    public BookItem(@JsonProperty("overdueDays") int overdueDays) {
+        super(overdueDays);
+    }
+
+    @Override
+    public double getFinePerDay() {
+        return 2.0;
+    }
 }
