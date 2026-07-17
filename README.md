@@ -28,11 +28,6 @@ You must implement the following:
 *   **Return Item**: Mark an item as returned by looking up its ID. If not found, throw an `ItemNotFoundException` (`returnItem`).
 *   **Count by Type**: Use Java Streams to count still-borrowed items of a specific class type (`countBorrowedOfType`).
 
-### Task 3 — Controller Delegation
-Complete the methods in `FineController` (The `@RestController`, `@RequestMapping`, dependency injection, and endpoint annotations are already provided). 
-
-You must implement the following:
-*   **Delegation**: Delegate all the endpoint methods (`addItem`, `getBorrowedItems`, `getTotalOutstandingFine`, `returnItem`, `countBorrowedOfType`) to the injected `FineService` and return the result where applicable.
 
 ## Constraints
 *   `overdueDays` cannot be negative.

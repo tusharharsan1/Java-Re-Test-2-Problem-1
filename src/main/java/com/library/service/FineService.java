@@ -13,20 +13,28 @@ public class FineService {
 
     private final Map<String, LibraryItem> items = new HashMap<>();
 
-    // TODO 1: void addItem(LibraryItem item)
-    //         - Put the item in the map, keyed by its itemId.
+    public void addItem(LibraryItem item) {
+        // TODO 1: Put the item in the map, keyed by its itemId.
+    }
 
-    // TODO 2: List<LibraryItem> getBorrowedItems()
-    //         - Use Streams to return items that are NOT yet returned.
+    public List<LibraryItem> getBorrowedItems() {
+        // TODO 2: Use Streams to return items that are NOT yet returned.
+        return null;
+    }
 
-    // TODO 3: double getTotalOutstandingFine()
-    //         - Use Streams to sum calculateFine() over all NOT-returned items.
+    public double getTotalOutstandingFine() {
+        // TODO 3: Use Streams to sum calculateFine() over all NOT-returned items.
+        return 0.0;
+    }
 
-    // TODO 4: void returnItem(String itemId)
-    //         - Look up by id. If not found -> throw ItemNotFoundException.
-    //         - Otherwise mark it returned.
+    public void returnItem(String itemId) {
+        // TODO 4: Look up by id. If not found -> throw ItemNotFoundException.
+        //         Otherwise mark it returned.
+    }
 
-    // TODO 5: long countBorrowedOfType(Class<? extends LibraryItem> type)
-    //         - Use Streams to count NOT-returned items of the given type.
-    //         (Hint: type.isInstance(item))
+    public long countBorrowedOfType(Class<? extends LibraryItem> type) {
+        // TODO 5: Use Streams to count NOT-returned items of the given type.
+        //         (Hint: type.isInstance(item))
+        return 0;
+    }
 }

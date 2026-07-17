@@ -20,29 +20,26 @@ public class FineController {
 
     @PostMapping("/add")
     public void addItem(@RequestBody LibraryItem item) {
-        // TODO 1: delegate to fineService.addItem
+        fineService.addItem(item);
     }
 
     @GetMapping("/borrowed")
     public List<LibraryItem> getBorrowedItems() {
-        // TODO 2: delegate to fineService.getBorrowedItems and return the result
-        return null; // Replace with actual delegation
+        return fineService.getBorrowedItems();
     }
 
     @GetMapping("/total-fine")
     public double getTotalOutstandingFine() {
-        // TODO 3: delegate to fineService.getTotalOutstandingFine and return the result
-        return 0.0; // Replace with actual delegation
+        return fineService.getTotalOutstandingFine();
     }
 
     @PostMapping("/return/{itemId}")
     public void returnItem(@PathVariable String itemId) {
-        // TODO 4: delegate to fineService.returnItem
+        fineService.returnItem(itemId);
     }
 
     @GetMapping("/count")
     public long countBorrowedOfType(@RequestParam Class<? extends LibraryItem> type) {
-        // TODO 5: delegate to fineService.countBorrowedOfType and return the result
-        return 0; // Replace with actual delegation
+        return fineService.countBorrowedOfType(type);
     }
 }
