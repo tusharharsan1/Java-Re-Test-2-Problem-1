@@ -19,7 +19,7 @@ You must implement the following:
 *   **Equality**: Ensure equality (`equals` and `hashCode`) between two items is determined strictly by their `itemId`.
 
 ### Task 2 — Business Logic & Streams
-Complete the methods in `FineService` (`@Service` annotation is already provided). 
+Complete the methods in `FineService`.
 
 You must implement the following:
 *   **Add Item**: Add borrowed items to the internal map (`addItem`).
